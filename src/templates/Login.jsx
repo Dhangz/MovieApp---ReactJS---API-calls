@@ -1,20 +1,21 @@
 import { GoogleLogin } from "@react-oauth/google";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthProvider";
 
 export default function Login() {
 
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const handleGoogleSuccess = (credentialResponse) => {
     try {
       const userInfo = jwtDecode(credentialResponse.credential);
-      console.log(userInfo);
+      // console.log(userInfo);
       
       localStorage.setItem('user', JSON.stringify(userInfo));
 
-      console.log(localStorage.getItem('email'))
-      
+      login(userInfo);
       navigate('/');
     } catch (error) {
       console.error("Error decoding token:", error);

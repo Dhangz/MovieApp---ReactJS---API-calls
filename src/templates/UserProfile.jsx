@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react';
 import { googleLogout } from '@react-oauth/google';
 import { FiLogOut, FiUser } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthProvider';
 
 export default function UserProfile() {
   const [showDropdown, setShowDropdown] = useState(false);
 
   const [user, setUser] = useState(null)
   const navigate = useNavigate();
+  const { logout } = useAuth() 
 
   useEffect(() => {
     const storeUser = localStorage.getItem('user')
-    console.log('UserProfile: ',  storeUser)
+    // console.log('UserProfile: ',  storeUser)
     if(storeUser){
         try {
           setUser(JSON.parse(storeUser))
@@ -25,9 +27,9 @@ export default function UserProfile() {
 
   const handleLogout = () => {
     googleLogout();
+    logout();
     setShowDropdown(false);
     localStorage.removeItem('user');
-    setUser(null)
     console.log('logging out')
     navigate('/login')
     

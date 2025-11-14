@@ -1,10 +1,12 @@
 
 import { Link } from "react-router-dom";
 import UserProfile from "../Templates/UserProfile";
+import { useAuth } from "../contexts/AuthProvider";
 
-export default function Header({children}) {
 
-  const isAuthenticated = localStorage.getItem('user')
+export default function Header() {
+
+  const { isAuthenticated } = useAuth(); 
 
   return (
     <>
@@ -14,7 +16,7 @@ export default function Header({children}) {
             &#9776;
           </button>
           <Link to={'/'} className="text-xl font-bold text-blue-900 cursor-pointer select-none">
-            Obrien Pogi - Movie Search App
+            Movie Search App
           </Link>
         </div>
         {
