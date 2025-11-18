@@ -10,7 +10,7 @@ export default function HomePage() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [movies, setMovies] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
@@ -32,12 +32,12 @@ export default function HomePage() {
       .then((data) => {
         
         setMovies(data.results)
-        setTotalPages(data.total_pages > 500 ? 500 : data.total_pages); 
+        setTotalPages(data.total_pages ); 
         setIsLoading(false);
       })
     } catch (error) {
       console.log(error)
-    }
+    } 
     
   }, [currentPage])
 
@@ -56,9 +56,10 @@ export default function HomePage() {
     return <LoadingSpinner />;
   }
 
+
   return (
-  <>
-  <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div className="px-6 py-12 max-w-7xl mx-auto bg-gray-900">
+  <div className=" mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <h2 className="text-2xl font-bold border-l-4 text-blue-900 border-blue-900 pl-3">
       Trending Movies
     </h2>
@@ -107,7 +108,7 @@ export default function HomePage() {
             disabledLinkClassName="opacity-50  cursor-not-allowed pointer-events-none"
             breakClassName="px-3 py-2"
           />
-</>
+  </ div>
   );
 
 

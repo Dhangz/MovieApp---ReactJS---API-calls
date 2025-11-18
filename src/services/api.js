@@ -1,4 +1,5 @@
-export const API_KEY = '1b7fe1e5eedc550f72542d9d4fa465a1';
+export const API_KEY = '2ea84aa151d747c9e08a944f47a633ad';
+
 
 export const BASE_URL = 'https://api.themoviedb.org/3';
 

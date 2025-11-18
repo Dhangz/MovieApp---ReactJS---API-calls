@@ -10,7 +10,7 @@ import { MovieProvider } from "./contexts/MovieProvider";
 import { AuthProvider } from "./contexts/AuthProvider";
 import Layout from "./templates/Layout";
 import PrivateRoute from "./templates/PrivateRoute";
-// import './js/toggle.js'
+
 
 function App() {
   

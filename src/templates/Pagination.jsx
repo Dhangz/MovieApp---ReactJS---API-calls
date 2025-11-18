@@ -10,6 +10,7 @@ export default function Pagination({ totalPages, currentPage, onPageChange }) {
         className="px-4 py-2 border rounded hover:bg-green-500 hover:text-white disabled:opacity-50"
       >
         Previous
+        
       </button>
 
       {pages.map((page) => (

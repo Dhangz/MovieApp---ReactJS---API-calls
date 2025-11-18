@@ -2,7 +2,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthProvider";
-
+import LoadingSpinner from "./LoadingSpinner";
 export default function Login() {
 
     const navigate = useNavigate();
@@ -17,9 +17,10 @@ export default function Login() {
 
       login(userInfo);
       navigate('/');
+    
     } catch (error) {
       console.error("Error decoding token:", error);
-    }
+    } 
   };
 
   const handleGoogleError = () => {
@@ -28,11 +29,11 @@ export default function Login() {
 
   return (
     
-    <div className="min-h-screen  flex justify-center">
-      <div className="max-w-screen-xl m-0 sm:m-10 bg-white shadow sm:rounded-lg flex justify-center flex-1">
+    <div className=" justify-center">
+      <div className="max-w-screen-xl m-0 sm:m-10 shadow sm:rounded-lg flex justify-center flex-1">
         <div className="lg:w-1/2 xl:w-5/12 p-6 sm:p-12">
           <div className="mt-12 flex flex-col items-center">
-            <h1 className="text-2xl xl:text-3xl font-extrabold">Sign up</h1>
+            {/* <h1 className="text-2xl xl:text-3xl font-extrabold">Sign up</h1> */}
             <div className="w-full flex-1 mt-8">
               <div className="flex flex-col items-center ">
                  <div className="w-full max-w-xs ">
@@ -41,17 +42,19 @@ export default function Login() {
                     onError={handleGoogleError}
                     useOneTap
                     size="large"
-                    width="100%"
+                    width="300"
                     text="continue_with"
+                    theme="outline"
                     shape="rectangle"
                     logo_alignment="center"
+                    
                     
                   />
                 </div>
                 
               </div>
 
-              <div className="my-12 border-b text-center">
+              {/* <div className="my-12 border-b text-center">
                 <div className="leading-none px-2 inline-block text-sm text-gray-600 tracking-wide font-medium bg-white transform translate-y-1/2">
                   Or sign up with e-mail
                 </div>
@@ -99,7 +102,7 @@ export default function Login() {
                     Privacy Policy
                   </a>
                 </p>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

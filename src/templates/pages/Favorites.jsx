@@ -5,7 +5,7 @@ function Favorites() {
   const { favorites } = useMovieContext(localStorage.getItem("favorites"));
 
   return (
-    <>
+    <div className="px-6 py-12 max-w-7xl mx-auto">
       
           <h2 className="text-2xl font-bold mb-6 border-l-4 text-blue-900 border-blue-900 pl-3">
             Favorite Movies
@@ -39,7 +39,7 @@ function Favorites() {
             )
           }
 
-    </>
+    </ div>
   )
 
 }

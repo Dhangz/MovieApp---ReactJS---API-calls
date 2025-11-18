@@ -1,42 +1,92 @@
+import { Disclosure, DisclosureButton, DisclosurePanel} from '@headlessui/react'
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
+import { NavLink, Link, } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthProvider'
 
-import { Link } from "react-router-dom";
-import UserProfile from "../Templates/UserProfile";
-import { useAuth } from "../contexts/AuthProvider";
+import UserProfile from './UserProfile'
 
+const navigation = [
+  { name: 'Movies', href: '/' },
+  { name: 'Favorites', href: '/favorites' },
+]
+
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ')
+}
 
 export default function Header() {
 
-  const { isAuthenticated } = useAuth(); 
+    const { isAuthenticated } = useAuth();
 
-  return (
-    <>
-      <header className="bg-[#1c1c1c] z-40 shadow-md flex justify-between items-center px-4 py-4 max-w-7xl mx-auto w-full">
-        <div className="flex items-center gap-3">
-          <button id="menu-btn" className="md:hidden text-white text-2xl">
-            &#9776;
-          </button>
-          <Link to={'/'} className="text-xl font-bold text-blue-900 cursor-pointer select-none">
-            Movie Search App
-          </Link>
-        </div>
-        {
-          isAuthenticated && <nav className="hidden md:flex space-x-6 text-md ">
-          <Link to={'/'} className="hover:text-blue-800 text-blue-900  font-semibold">
-            Home
-          </Link>
-          <Link to={'/favorites'} className="hover:text-blue-800 text-blue-900 font-semibold">
-            Favorites
-          </Link>
-           {/* <Link to={''} className="hover:text-blue-800 text-blue-900 font-semibold">
-            Login
-          </Link> */}
+  if (isAuthenticated) {
+     return (
+    
+    <Disclosure as="nav" className="relative bg-gray-800">
+      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+        <div className="relative flex h-16 items-center justify-between">
+          <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
+            {/* Mobile menu button*/}
+            <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
+              <span className="absolute -inset-0.5" />
+              <span className="sr-only">Open main menu</span>
+              <Bars3Icon aria-hidden="true" className="block size-6 group-data-open:hidden" />
+              <XMarkIcon aria-hidden="true" className="hidden size-6 group-data-open:block" />
+            </DisclosureButton>
+          </div>
+          <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+            <div className="flex shrink-0 items-center font-bold text-gray-200 ">
+              <Link to={'/'} >Movies App</Link>
+            </div>
+             <div className="hidden sm:ml-6 sm:block">
+              <div className="flex space-x-4">
+                {navigation.map((item) => (
+                  <NavLink
+                    key={item.name}
+                    to={item.href}
+                    className={({ isActive }) =>
+                `rounded-md px-3 py-2 text-sm font-medium ${
+                  isActive
+                    ? "bg-gray-900 text-gray-300"
+                    : "bg-none text-gray-300 hover:bg-white/5 hover:text-white"
+                }`
+              }
+                  >
+                    {item.name}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+
+           
+          </div>
+
           <UserProfile />
-        </nav>
-        }
+          
+        </div>
+      </div>
 
-      </header>
+      <DisclosurePanel className="sm:hidden">
+        <div className="space-y-1 px-2 pt-2 pb-3">
+          {navigation.map((item) => (
+              <NavLink
+                    key={item.name}
+                    to={item.href}
+                   className={({ isActive }) =>
+                `block rounded-md px-3 py-2 text-sm font-medium ${
+                  isActive
+                    ? "bg-gray-900 text-gray-300"
+                    : "bg-none text-gray-300 hover:bg-white/5 hover:text-white"
+                }`
+              }
+                  >
+                    {item.name}
+                  </NavLink>
+          ))}
+        </div>
+      </DisclosurePanel>
+    </Disclosure>
+  )
+  }
 
-    </>
-  );
+ 
 }
-

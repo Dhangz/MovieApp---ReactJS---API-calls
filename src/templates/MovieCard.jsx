@@ -55,7 +55,8 @@ function MovieCard({ movie }) {
       </div>
 
       <button
-        className="absolute top-2 right-2 text-2xl px-2 py-1 rounded-full   text-white z-20  transition-transform"
+        // className="absolute top-2 right-2 text-2xl px-2 py-1 rounded-full   text-white z-20  transition-transform"
+        className="absolute top-2 right-2 text-2sm px-1 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white z-20 hover:scale-110 transition-transform"
         onClick={handleFavoriteClick}
       >
         {favorited ? (

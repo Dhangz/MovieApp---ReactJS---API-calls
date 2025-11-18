@@ -6,17 +6,17 @@ import { FaStar } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import { MdFavoriteBorder } from "react-icons/md";
 import { MdDownloadForOffline } from "react-icons/md";
+import LoadingSpinner from '../LoadingSpinner.jsx';
 
 
 export default function MovieDetails() {
 
     const { movieId } = useParams();
     const [movieData, setMovieData] = useState({});
+    const [isLoading, setIsLoading] = useState(true);
 
 
     useEffect(() => {
-
-        console.log(movieId)
         try {
             fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&language=en-US`)
             .then((response) => {
@@ -27,64 +27,69 @@ export default function MovieDetails() {
             }).then((data) => {
                 console.log(data)
                 setMovieData(data);
+                setIsLoading(false)
             })
             
         } catch (error) {
          console.log(error)   
-        }
+        } 
     }, [movieId])
 
     
+  if (isLoading){
+    return <LoadingSpinner/>
+  }
 
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen w-full overflow-hidden">
+
+      {/* Full-Page Backdrop */}
       <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url(https://image.tmdb.org/t/p/original${movieData.backdrop_path})`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
         }}
-        className="absolute inset-0"
       />
+
+      {/* Dark Overlay */}
       <div className="absolute inset-0 bg-black/70" />
 
-      <div className="relative z-10 py-8 ">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Foreground Content */}
+      <div className="relative z-10 py-12 min-h-screen flex items-start">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="flex flex-col md:flex-row gap-6">
-            <div className="md:w-1/3 ">
-              <div className="rounded-lg overflow-hidden shadow-2xl mb-4 ">
+
+            {/* Poster Section */}
+            <div className="md:w-1/3">
+              <div className="rounded-lg overflow-hidden shadow-2xl mb-4">
                 <img
                   className="w-full h-[460px] object-cover"
                   src={`https://image.tmdb.org/t/p/w500${movieData.poster_path}`}
                   alt={movieData.original_title}
                 />
               </div>
+
+              {/* Buttons */}
               <div className="flex items-center justify-end gap-2">
                 <button
                   type="button"
-                  className="py-2 w-full px-4 max-w-lg flex justify-center items-center bg-blue-900 hover:bg-blue-800 focus:ring-blue-800 focus:ring-offset-blue-500 text-white transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg"
+                  className="py-2 w-full px-4 max-w-lg flex justify-center items-center bg-blue-900 hover:bg-blue-800 text-white font-semibold shadow-md rounded-lg transition"
                 >
                   <MdDownloadForOffline className="w-6 h-6 mr-2" />
                   Download
                 </button>
+
                 <button
                   type="button"
-                  className="py-2 px-2 max-w-md flex justify-center items-center bg-blue-900 hover:bg-blue-800 focus:ring-blue-800 focus:ring-offset-blue-500 text-white transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg"
+                  className="py-2 px-2 max-w-md flex justify-center items-center bg-blue-900 hover:bg-blue-800 text-white font-semibold shadow-md rounded-lg transition"
                 >
                   <MdFavoriteBorder className="w-6 h-6" />
-                  
                 </button>
-                {/* <button className="flex-1 bg-gray-900 text-white py-2 px-4 rounded-full font-bold hover:bg-gray-800 transition">
-              Download
-            </button>
-                <button className="flex-1 bg-white/20 backdrop-blur-sm text-white py-2 px-4 rounded-full font-bold hover:bg-white/30 transition">
-                  <MdFavoriteBorder/>
-                </button> */}
               </div>
             </div>
 
+            {/* Movie Details */}
             <div className="md:w-2/3">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-2">
                 {movieData.original_title}
@@ -125,7 +130,9 @@ export default function MovieDetails() {
                   {movieData.overview}
                 </p>
               </div>
+
             </div>
+
           </div>
         </div>
       </div>
