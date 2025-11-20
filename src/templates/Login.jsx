@@ -1,112 +1,142 @@
-import { GoogleLogin } from "@react-oauth/google";
-import { jwtDecode } from "jwt-decode";
-import { useNavigate } from "react-router-dom";
+import { useGoogleLogin } from "@react-oauth/google";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthProvider";
-import LoadingSpinner from "./LoadingSpinner";
+import { useState, useEffect } from "react";
+
 export default function Login() {
+  const navigate = useNavigate();
+  const { login, user } = useAuth();
 
-    const navigate = useNavigate();
-    const { login } = useAuth();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
 
-    const handleGoogleSuccess = (credentialResponse) => {
+
+  if (user){
+    return <Navigate to={'/'} />
+  }
+
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    if (!username || !password) {
+      setError("Please fill in both fields.");
+      return;
+    }
+
+    const userData = {
+      username: username,
+      password: password
+    };
+
+    login(userData);
+    navigate("/");
+  };
+
+  const handleGoogleSuccess = async (tokenResponse) => {
     try {
-      const userInfo = jwtDecode(credentialResponse.credential);
-      // console.log(userInfo);
-      
-      localStorage.setItem('user', JSON.stringify(userInfo));
-
+      const res = await fetch(
+        `https://www.googleapis.com/oauth2/v1/userinfo?access_token=${tokenResponse.access_token}`
+      );
+      const userInfo = await res.json();
       login(userInfo);
-      navigate('/');
-    
+      navigate("/");
     } catch (error) {
-      console.error("Error decoding token:", error);
-    } 
+      console.error("Google login error:", error);
+    }
   };
 
   const handleGoogleError = () => {
     console.error("Google Login Failed");
   };
 
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: handleGoogleSuccess,
+
+    onError: handleGoogleError,
+  });
+
   return (
-    
-    <div className=" justify-center">
-      <div className="max-w-screen-xl m-0 sm:m-10 shadow sm:rounded-lg flex justify-center flex-1">
-        <div className="lg:w-1/2 xl:w-5/12 p-6 sm:p-12">
-          <div className="mt-12 flex flex-col items-center">
-            {/* <h1 className="text-2xl xl:text-3xl font-extrabold">Sign up</h1> */}
-            <div className="w-full flex-1 mt-8">
-              <div className="flex flex-col items-center ">
-                 <div className="w-full max-w-xs ">
-                  <GoogleLogin
-                    onSuccess={handleGoogleSuccess}
-                    onError={handleGoogleError}
-                    useOneTap
-                    size="large"
-                    width="300"
-                    text="continue_with"
-                    theme="outline"
-                    shape="rectangle"
-                    logo_alignment="center"
-                    
-                    
-                  />
-                </div>
-                
-              </div>
-
-              {/* <div className="my-12 border-b text-center">
-                <div className="leading-none px-2 inline-block text-sm text-gray-600 tracking-wide font-medium bg-white transform translate-y-1/2">
-                  Or sign up with e-mail
-                </div>
-              </div>
-
-              <div className="mx-auto max-w-xs">
-                <input
-                  className="w-full px-8 py-4 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white"
-                  type="email"
-                  placeholder="Email"
-                />
-                <input
-                  className="w-full px-8 py-4 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white mt-5"
-                  type="password"
-                  placeholder="Password"
-                />
-                <button className="mt-5 tracking-wide font-semibold bg-indigo-500 text-gray-100 w-full py-4 rounded-lg hover:bg-indigo-700 transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none">
-                  <svg
-                    className="w-6 h-6 -ml-2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                    <circle cx="8.5" cy="7" r="4" />
-                    <path d="M20 8v6M23 11h-6" />
-                  </svg>
-                  <span className="ml-3">Login</span>
-                </button>
-                <p className="mt-6 text-xs text-gray-600 text-center">
-                  I agree to abide by templatana's
-                  <a
-                    href="#"
-                    className="border-b border-gray-500 border-dotted"
-                  >
-                    Terms of Service
-                  </a>
-                  and its
-                  <a
-                    href="#"
-                    className="border-b border-gray-500 border-dotted"
-                  >
-                    Privacy Policy
-                  </a>
-                </p>
-              </div> */}
-            </div>
+    <main className="w-full h-screen flex flex-col items-center justify-center px-4">
+      <div className="max-w-sm w-full text-gray-600 space-y-8 mt-12">
+        <div className="text-center">
+          <div className=" space-y-2">
+            <h3 className="text-indigo-600 text-2xl font-bold sm:text-3xl">
+              Log in to your account
+            </h3>
+            <p className="">
+              Don't have an account?
+              <a
+                href="javascript:void(0)"
+                className="font-medium text-indigo-600 hover:text-indigo-500"
+              >
+                Sign up
+              </a>
+            </p>
           </div>
         </div>
+        <form onSubmit={handleLogin}>
+          <div>
+            <label className="font-medium"> Username </label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter you Username"
+              required
+              className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="font-medium"> Password </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter you Password"
+              required
+              className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full mt-4 px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+          >
+            Sign in
+          </button>
+        </form>
+        <div className="relative">
+          <span className="block w-full h-px bg-gray-300"></span>
+          <p className="inline-block w-fit text-sm bg-white px-2 absolute -top-2 inset-x-0 mx-auto">
+            Or continue with
+          </p>
+        </div>
+        <div className="space-y-4 text-sm font-medium">
+          {/* <!-- Google Button --> */}
+          <button
+            onClick={() => loginWithGoogle()}
+            className="w-full flex items-center justify-center gap-x-3 py-2.5 border rounded-lg bg-gray-800 hover:bg-gray-900 duration-150 active:bg-gray-900"
+          >
+            {/* <!-- SVG for Google --> */}
+            <img
+              src="https://raw.githubusercontent.com/sidiDev/remote-assets/7cd06bf1d8859c578c2efbfda2c68bd6bedc66d8/google-icon.svg"
+              alt="Google"
+              className="w-5 h-5"
+            />
+            {/* <!-- Comment: Google Icon SVG here --> */}
+            Continue with Google
+          </button>
+        </div>
+        <div className="text-center">
+          <a
+            href="javascript:void(0)"
+            className="text-indigo-600 hover:text-indigo-500"
+          >
+            Forgot password?
+          </a>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

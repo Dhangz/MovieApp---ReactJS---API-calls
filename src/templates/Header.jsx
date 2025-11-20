@@ -1,9 +1,11 @@
 import { Disclosure, DisclosureButton, DisclosurePanel} from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import { NavLink, Link, } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthProvider'
 
+
 import UserProfile from './UserProfile'
+
 
 const navigation = [
   { name: 'Movies', href: '/' },
@@ -17,11 +19,15 @@ function classNames(...classes) {
 export default function Header() {
 
     const { isAuthenticated } = useAuth();
+    const location = useLocation();
+    const isMovieDetailsPage = location.pathname.startsWith("/movie/");
+    
 
-  if (isAuthenticated) {
+   
+  if (isAuthenticated ) {
      return (
     
-    <Disclosure as="nav" className="relative bg-gray-800">
+    <Disclosure as="nav" className="relative bg-gray-800 ">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
         <div className="relative flex h-16 items-center justify-between">
           <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
@@ -35,10 +41,12 @@ export default function Header() {
           </div>
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <div className="flex shrink-0 items-center font-bold text-gray-200 ">
-              <Link to={'/'} >Movies App</Link>
+              
+              <Link to={'/'} className='text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-sky-400 to-cyan-500' >Bren.</Link> 
             </div>
              <div className="hidden sm:ml-6 sm:block">
               <div className="flex space-x-4">
+
                 {navigation.map((item) => (
                   <NavLink
                     key={item.name}

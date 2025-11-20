@@ -1,4 +1,3 @@
-// src/contexts/AuthContext.jsx
 import { createContext, useState, useContext, useEffect } from 'react';
 
 const AuthContext = createContext();
@@ -23,8 +22,10 @@ export const AuthProvider = ({ children }) => {
 
   const [isLoading] = useState(false); // no async loading needed
 
+
   useEffect(() => {
     if (user) {
+      console.log(user)
       localStorage.setItem("user", JSON.stringify(user));
     } else {
       localStorage.removeItem("user");

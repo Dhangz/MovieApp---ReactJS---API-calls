@@ -1,8 +1,8 @@
 import MovieCard from "../../templates/MovieCard";
-import { useMovieContext } from "../../contexts/MovieProvider";
+import { useMovie } from "../../contexts/MovieProvider";
 
 function Favorites() {
-  const { favorites } = useMovieContext(localStorage.getItem("favorites"));
+  const { favorites } = useMovie();
 
   return (
     <div className="px-6 py-12 max-w-7xl mx-auto">
@@ -28,12 +28,6 @@ function Favorites() {
             <p className="text-blue-400 mb-6">
               Start adding movies to your favorites and they will appear here!
             </p>
-            {/* <a
-              href={'/'}
-              className="inline-block py-3 px-6 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-semibold"
-            >
-              Go back to homepage
-            </a> */}
           </div>
         </div>
             )

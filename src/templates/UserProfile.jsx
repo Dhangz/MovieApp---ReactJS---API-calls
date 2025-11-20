@@ -44,8 +44,8 @@ export default function UserProfile() {
                           <span className="sr-only">Open user menu</span>
                           <img
                             alt=""
-                            src={user?.picture || 'https://via.placeholder.com/48'}
-                            className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
+                            src={user?.picture || 'https://i.pinimg.com/736x/9c/1c/13/9c1c132695bcf3bea4ef4f353bb0b755.jpg'}
+                            className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10 pointer" 
                           />
                         </MenuButton>
           

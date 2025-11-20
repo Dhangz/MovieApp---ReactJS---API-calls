@@ -1,7 +1,6 @@
 import "./App.css";
 import Favorites from "./templates/pages/Favorites";
 import HomePage from "./templates/pages/HomePage";
-import SearchMovies from "./templates/pages/SearchMovies";
 import MovieDetails from "./templates/pages/MovieDetails";
 import Login from './templates/Login';
 
@@ -21,11 +20,11 @@ function App() {
           <BrowserRouter>
             <Layout>
               <Routes>
-                <Route exact element={<PrivateRoute />}>
-                  <Route exact path="/" element={<HomePage />} />
+                <Route element={<PrivateRoute />}>
+                  <Route path="/" element={<HomePage />} />
                   <Route path="/favorites" element={<Favorites />} />
                   <Route path="/movie/:movieId" element={<MovieDetails />} />
-                  <Route path="/:search" element={<SearchMovies />} />
+                 
                 </Route>
 
                 <Route path="/login" element={<Login />} />

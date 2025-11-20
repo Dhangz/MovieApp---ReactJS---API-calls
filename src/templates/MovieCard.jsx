@@ -1,11 +1,9 @@
-// src/templates/MovieCard.jsx
 import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
-import { useMovieContext } from "../contexts/MovieProvider";
-
+import { useMovie } from "../contexts/MovieProvider";
 import { Link, useNavigate } from "react-router-dom";
 
 function MovieCard({ movie }) {
-  const { addToFavorites, removeFromFavorites, isFavorite } = useMovieContext();
+  const { addToFavorites, removeFromFavorites, isFavorite } = useMovie();
   
   const navigate = useNavigate();
 
@@ -29,7 +27,7 @@ function MovieCard({ movie }) {
   };
 
   return (
-    <div className="relative group bg-[#1c1c1c] rounded overflow-hidden shadow hover:shadow-lg transition">
+    <div className="relative group rounded shadow-md overflow-hidden shadow hover:shadow-lg transition">
       <Link to={`/movie/${movie.id}`}>
         <img
           src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}

@@ -1,14 +1,14 @@
 import { Outlet, Navigate } from "react-router-dom"
 import { useAuth } from '../contexts/AuthProvider'
-export default function PrivateRoute({children}) {
 
-    const { isAuthenticated } = useAuth();
+export default function PrivateRoute() {
 
-    // const isAuthenticated = localStorage.getItem('user') ? true : false; 
+    const { user, isLoading } = useAuth();
+    
     
     return (
         <>
-            {isAuthenticated ? <Outlet  /> : <Navigate to="/login" />};
+            {user ? <Outlet/> : <Navigate to="/login" />};
         </>
     )
 }
