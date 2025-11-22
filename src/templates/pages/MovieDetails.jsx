@@ -1,79 +1,91 @@
-import { BASE_URL, API_KEY } from '../../services/api.js';
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import { MdDownloadForOffline } from "react-icons/md";
-import LoadingSpinner from '../LoadingSpinner.jsx';
+import LoadingSpinner from "../LoadingSpinner.jsx";
 import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
-import { useMovie } from '../../contexts/MovieProvider.jsx';
-
+import { useMovie } from "../../contexts/MovieProvider.jsx";
+import { getMovieById, getSimilarMovieById } from "../../services/api.js";
 export default function MovieDetails() {
+  const { movieId } = useParams();
+  const [movieData, setMovieData] = useState({});
+  const [similarMovieData, setSimilarMovieData] = useState([]);
 
-    const { movieId } = useParams();
-    const [movieData, setMovieData] = useState({});
-    const [isLoading, setIsLoading] = useState(true);
-    const { isFavorite, removeFromFavorites, addToFavorites } = useMovie();
-    const favorited =  isFavorite(Number(movieId));
-    
+  const [isLoading, setIsLoading] = useState(true);
+  const { isFavorite, removeFromFavorites, addToFavorites } = useMovie();
+  const favorited = isFavorite(Number(movieId));
 
-    const handleFavoriteClick = (e) => {
-      e.stopPropagation();
-      e.preventDefault();
+  useEffect(() => {
+    getMovieDetails();
+    getSimilarMovieDetails();
+  }, [movieId]);
 
-      if(favorited) {
-        removeFromFavorites(Number(movieId));
-      } else {
-        addToFavorites(movieData);
+
+   const getSimilarMovieDetails = async () => {
+      try {
+        const loadMovieDetails = await getSimilarMovieById(movieId);
+        console.log("Similar Movies: ", loadMovieDetails.results)
+        setSimilarMovieData(loadMovieDetails.results);
+        setIsLoading(false);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsLoading(false)
       }
     };
 
-    useEffect(() => {
-        try {
-            fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&language=en-US`)
-            .then((response) => {
-               if (!response.ok){
-                   throw new Error('Network response was not ok');
-               }
-                return response.json();
-            }).then((data) => {
-                console.log(data)
-                setMovieData(data);
-                setIsLoading(false)
-            })
-            
-        } catch (error) {
-         console.log(error)   
-        } 
-    }, [movieId])
+    const getMovieDetails = async () => {
+      try {
+        setIsLoading(true)
+        const loadMovieDetails = await getMovieById(movieId);
+        // console.log(loadMovieDetails.results)
+        setMovieData(loadMovieDetails.results);
+        setIsLoading(false);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsLoading(false)
+      }
+    };
 
-    
-  if (isLoading){
-    return <LoadingSpinner/>
+  const handleFavoriteClick = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+
+    if (favorited) {
+      removeFromFavorites(Number(movieId));
+    } else {
+      addToFavorites(movieData);
+    }
+  };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
   }
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden">
       {/* Full-Page Backdrop */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 opacity-90 blur-sm bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url(https://image.tmdb.org/t/p/original${movieData.backdrop_path})`,
         }}
       />
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/70" />
+      <div className="absolute inset-0 bg-gray-900/70" />
 
       {/* Foreground Content */}
       <div className="relative z-10 py-12 min-h-screen flex items-start">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-6">
             {/* Poster Section */}
-            <div className="md:w-1/3">
+            <div className="md:w-1/3 w-full">
               <div className="rounded-lg overflow-hidden shadow-2xl mb-4">
                 <img
-                  className="w-full h-[460px] object-cover"
+                  className="w-full md:h-[460px] object-cover"
                   src={`https://image.tmdb.org/t/p/w500${movieData.poster_path}`}
                   alt={movieData.original_title}
                 />
@@ -89,18 +101,17 @@ export default function MovieDetails() {
                   Download
                 </button>
 
-                
-               
-                  <button
+                <button
                   onClick={handleFavoriteClick}
                   type="button"
                   className="py-2 px-2 max-w-md flex justify-center items-center bg-blue-900 hover:bg-blue-800 text-white font-semibold shadow-md rounded-lg transition"
                 >
-                  {
-                  favorited ? <AiFillHeart className="text-red-500  cursor-pointer w-6 h-6" /> : <AiOutlineHeart className="cursor-pointer w-6 h-6"  /> 
-                  }
+                  {favorited ? (
+                    <AiFillHeart className="text-red-500  cursor-pointer w-6 h-6" />
+                  ) : (
+                    <AiOutlineHeart className="cursor-pointer w-6 h-6" />
+                  )}
                 </button>
-            
               </div>
             </div>
 
@@ -140,12 +151,41 @@ export default function MovieDetails() {
               </div>
 
               <div className="p-6">
-                <h3 className="font-bold text-white text-xl mb-3">Overview</h3>
+                <h3 className="font-bold text-white text-xl mb-3">Overview </h3>
                 <p className="text-gray-300 text-base leading-relaxed">
                   {movieData.overview}
                 </p>
               </div>
             </div>
+            {
+              similarMovieData.length >= 1 && (
+                 <div className="p-6 sm:p-6 sm:w-6/12 lg:w-4/12 ">
+              <div className="text-sm sm:text-sm  uppercase text-gray-200 font-bold mb-3 sm:mb-5">
+                Similar Movies
+              </div>
+              <ul className="grid grid-cols-3 sm:grid-cols-2 gap-5">
+                {
+                   similarMovieData.filter(movie => {
+                    const year = parseInt(movie.release_date?.slice(0, 4));
+                    return year >= 2010 && year <= 2025;
+                  }).slice(0, 4).map((similarMovie) => {
+                      return <li key={similarMovie.id}>
+                        <Link to={`/movie/${similarMovie.id}`}>
+                          <img
+                          className="hover:opacity-75 object-cover rounded-lg w-full h-32 sm:h-38 border-3 border-gray-400 hover:border-blue-700"
+                          src={
+                            similarMovie.backdrop_path ? `https://image.tmdb.org/t/p/w500${similarMovie.backdrop_path}` : "/no-image.png"}
+                        />
+                        </Link>
+                        
+                      </li>;
+                  })
+                }
+              </ul>
+            </div>
+              )
+            }
+           
           </div>
         </div>
       </div>

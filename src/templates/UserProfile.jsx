@@ -37,7 +37,7 @@ export default function UserProfile() {
   };
 
   return (
-           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+           <div className="a inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
                       <Menu as="div" className="relative ml-3">
                         <MenuButton className="relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
                           <span className="absolute -inset-1.5" />

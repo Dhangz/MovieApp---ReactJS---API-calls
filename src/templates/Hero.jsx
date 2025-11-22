@@ -9,6 +9,7 @@ export default function Hero({
   currentPage,
   setCurrentPage,
   isLoading,
+  setActiveFilters,
 }) {
   const [movieGenres, setMovieGenres] = useState([]);
   const [selectedGenre, setSelectedGenre] = useState("");
@@ -17,30 +18,10 @@ export default function Hero({
   const [error, setError] = useState();
   const [query, setQuery] = useState("");
 
-  //  useEffect(() => {
-  //   if (!selectedGenre) return;
-
-  //   const loadByGenre = async () => {
-  //     setIsLoading(true);
-  //     try {
-  //       const { results, totalPages } = await getMoviesByGenre(selectedGenre, currentPage
-  //       );
-  //       console.log(results)
-  //       setMovies(results);
-  //       setTotalPages(totalPages);
-  //     } catch (error) {
-  //       console.log(error);
-  //     } finally {
-  //       setIsLoading(false);
-  //     }
-  //   };
-
-  //   loadByGenre();
-  // }, [ currentPage]);
-
   const loadFilteredMovies = async () => {
 
     try {
+        setActiveFilters(true);
         setIsLoading(true)
         const data = await filterMovies({
         genre: selectedGenre,
@@ -66,6 +47,15 @@ export default function Hero({
     }
   };
 
+
+useEffect(() => {
+  if (selectedGenre || selectedYear || minRating || query) {
+    console.log('Loading filtered movies for page:', currentPage);
+    loadFilteredMovies();
+    setActiveFilters(true);
+  }
+}, [currentPage]);
+
   // Load all movie genres from the API
   useEffect(() => {
     const loadMovieGenres = async () => {
@@ -83,20 +73,15 @@ export default function Hero({
 
   const onSubmitSearch = (e) => {
     e.preventDefault();
+    
     loadFilteredMovies();
   };
 
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
-
-  if (error) {
-    return <Error />
-  }
 
   return (
     <>
+      {isLoading && <LoadingSpinner />}
+      {error && <Error error={error} />}
       <div className="relative max-w-7xl mx-auto">
         {/* <!-- Banner Section --> */}
         <div  style={{
@@ -134,7 +119,7 @@ export default function Hero({
                     value={selectedGenre}
                     onChange={(e) => {
                       setSelectedGenre(e.target.value)
-                       setCurrentPage(1)
+                        setCurrentPage(1)
                     }}
                     className="p-2 border  border-gray-400  rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400"
                   >
@@ -153,7 +138,7 @@ export default function Hero({
                     value={selectedYear}
                     onChange={(e) => {
                       setSelectedYear(e.target.value);
-                       setCurrentPage(1);
+                      setCurrentPage(1)
                     }}
                     className="p-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400"
                   />
@@ -167,7 +152,7 @@ export default function Hero({
                     max="10"
                     onChange={(e) => {
                       setMinRating(e.target.value);
-                       setCurrentPage(1)
+                        setCurrentPage(1)
                     }}
                     className="p-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400"
                   />

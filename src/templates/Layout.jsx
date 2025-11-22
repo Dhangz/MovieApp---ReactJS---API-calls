@@ -6,7 +6,7 @@ export default function Layout({children}) {
     <>
       <Header/>
       
-         <section > 
+         <section> 
                     {children}
         </section>
         <Footer/>   

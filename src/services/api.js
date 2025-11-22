@@ -11,25 +11,20 @@ export const getPopularMovies = async (page = 1) => {
   };
 };
 
-
-
 export const getMovieById = async (movieId) => {
   const response = await fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&language=en-US`);
   const data = await response.json();
   return {
-    results: data.results
+    results: data
   }
 }
 
 
-export const searchMovies = async (query) => {
+export const getSimilarMovieById = async (movieId) => {
   const response = await fetch(
-    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(
-      query
-    )}`
-  );
+    `${BASE_URL}/movie/${movieId}/similar?api_key=${API_KEY}&language=en-US`);
   const data = await response.json();
-  return data.results;
+  return data;
 };
 
 export const getGenres = async () => {
@@ -82,7 +77,7 @@ export const filterMovies = async ({ query, genre, year, minRating, page = 1 }) 
     page
   });
 
-  if (query) params.append("query", query);
+  // if (query) params.append("query", query);
   if (genre) params.append("with_genres", genre);
   if (year) params.append("primary_release_year", year);
   if (minRating) params.append("vote_average.gte", minRating);
@@ -91,6 +86,3 @@ export const filterMovies = async ({ query, genre, year, minRating, page = 1 }) 
   const res = await fetch(url);
   return res.json();
 };
-
-
-

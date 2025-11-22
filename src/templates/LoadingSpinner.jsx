@@ -6,7 +6,7 @@ export default function LoadingSpinner() {
 
   return (
     <div>
-      <Dialog open={open} onClose={setOpen} className="relative z-10">
+      <Dialog open={open} onClose={setOpen} className="relative z-40">
         <DialogBackdrop
           transition
           className="fixed inset-0 bg-gray-900 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
@@ -48,7 +48,3 @@ export default function LoadingSpinner() {
     </div>
   )
 }
-
-
-
-

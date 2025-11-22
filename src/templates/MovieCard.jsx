@@ -1,8 +1,9 @@
 import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
 import { useMovie } from "../contexts/MovieProvider";
 import { Link, useNavigate } from "react-router-dom";
-
+import { useAuth } from '../contexts/AuthProvider';
 function MovieCard({ movie }) {
+  const { isAuthenticated } = useAuth();
   const { addToFavorites, removeFromFavorites, isFavorite } = useMovie();
   
   const navigate = useNavigate();
@@ -13,6 +14,12 @@ function MovieCard({ movie }) {
   const handleFavoriteClick = (e) => {
     e.stopPropagation();
     e.preventDefault();
+
+
+    if(!isAuthenticated){
+      navigate('/login')
+      return;
+    }
 
     if (favorited) {
       removeFromFavorites(movie.id);
@@ -27,7 +34,7 @@ function MovieCard({ movie }) {
   };
 
   return (
-    <div className="relative group rounded shadow-md overflow-hidden shadow hover:shadow-lg transition">
+    <div className="relative group rounded shadow-md overflow-hidden hover:shadow-lg transition bg-gray-800">
       <Link to={`/movie/${movie.id}`}>
         <img
           src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
@@ -37,7 +44,7 @@ function MovieCard({ movie }) {
       </Link>
 
       {/* Overlay with Button */}
-      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 ">
         <button
           onClick={handleViewDetails}
           className="bg-blue-800 px-6 py-3 rounded-lg text-sm hover:bg-blue-900 text-white font-bold transition-all transform cursor-pointer shadow-xl"

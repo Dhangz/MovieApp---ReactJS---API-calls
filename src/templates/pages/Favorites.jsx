@@ -1,14 +1,15 @@
 import MovieCard from "../../templates/MovieCard";
 import { useMovie } from "../../contexts/MovieProvider";
-
+import { useAuth } from "../../contexts/AuthProvider";
 function Favorites() {
   const { favorites } = useMovie();
+  const { user } = useAuth()
 
   return (
     <div className="px-6 py-12 max-w-7xl mx-auto">
       
           <h2 className="text-2xl font-bold mb-6 border-l-4 text-blue-900 border-blue-900 pl-3">
-            Favorite Movies
+            { user.name || user.username}'s Favorite Movies
           </h2>
           {
             favorites.length > 0 ? (
