@@ -1,4 +1,4 @@
-export const API_KEY = '2ea84aa151d747c9e08a944f47a633ad';
+export const API_KEY = import.meta.env.VITE_API_KEY;
 
 export const BASE_URL = 'https://api.themoviedb.org/3';
 
